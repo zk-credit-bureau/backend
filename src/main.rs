@@ -2,6 +2,7 @@ mod auth;
 mod config;
 mod db;
 mod error;
+mod middleware;
 mod models;
 mod routes;
 mod services;
@@ -9,6 +10,11 @@ mod state;
 
 use axum::Router;
 use std::collections::HashMap;
+
+use crate::middleware::rate_limit::{RateLimitConfig, RateLimitLayer};
+use crate::middleware::request_id::RequestIdLayer;
+use crate::middleware::logging::RequestLoggingLayer;
+use crate::middleware::content_type::ContentTypeCheckLayer;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -27,6 +33,14 @@ async fn main() -> anyhow::Result<()> {
         })
         .collect();
 
+    let cors = middleware::cors::cors_layer(&cfg.cors_origins());
+
+    let rate_limit = RateLimitLayer::new(RateLimitConfig {
+        max_tokens: cfg.rate_limit_max_tokens,
+        refill_rate: cfg.rate_limit_refill_rate,
+        refill_interval_secs: cfg.rate_limit_interval_secs,
+    });
+
     let state = state::AppState::new(
         pool,
         cfg.jwt_secret.clone(),
@@ -36,7 +50,12 @@ async fn main() -> anyhow::Result<()> {
 
     let app = Router::new()
         .merge(routes::router())
-        .with_state(state);
+        .with_state(state)
+        .layer(cors)
+        .layer(ContentTypeCheckLayer::new())
+        .layer(RequestLoggingLayer::new())
+        .layer(RequestIdLayer::new())
+        .layer(rate_limit);
 
     tracing::info!("zk-proof-relayer listening on {}", cfg.bind_addr);
     let listener = tokio::net::TcpListener::bind(&cfg.bind_addr).await?;

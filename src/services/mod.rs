@@ -1,3 +1,4 @@
+pub mod cache;
 pub mod ingestion;
 pub mod notification;
 pub mod proof;

@@ -1,5 +1,6 @@
 mod auth;
 mod health;
+mod users;
 
 use axum::Router;
 
@@ -9,4 +10,5 @@ pub fn router() -> Router<AppState> {
     Router::new()
         .merge(health::router())
         .merge(auth::router())
+        .merge(users::router())
 }

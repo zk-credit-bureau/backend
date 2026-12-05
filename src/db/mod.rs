@@ -1,4 +1,5 @@
 pub mod attestations;
+pub mod credit_lines;
 pub mod credit_reports;
 pub mod notifications;
 pub mod pool;

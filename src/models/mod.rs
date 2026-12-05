@@ -1,13 +1,21 @@
 pub mod attestation;
 pub mod credit_line;
 pub mod credit_report;
+pub mod data_source;
+pub mod dispute;
+pub mod notification;
 pub mod pool;
 pub mod proof_request;
+pub mod transaction;
 pub mod user;
 
 pub use attestation::*;
 pub use credit_line::*;
 pub use credit_report::*;
+pub use data_source::*;
+pub use dispute::*;
+pub use notification::*;
 pub use pool::*;
 pub use proof_request::*;
+pub use transaction::*;
 pub use user::*;

@@ -1,6 +1,10 @@
+mod admin;
 mod auth;
 mod credit;
+mod disputes;
 mod health;
+mod pools;
+mod proofs;
 mod users;
 
 use axum::Router;
@@ -13,4 +17,8 @@ pub fn router() -> Router<AppState> {
         .merge(auth::router())
         .merge(users::router())
         .merge(credit::router())
+        .merge(proofs::router())
+        .merge(pools::router())
+        .merge(disputes::router())
+        .merge(admin::router())
 }

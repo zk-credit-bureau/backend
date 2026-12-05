@@ -1,4 +1,5 @@
 mod auth;
+mod credit;
 mod health;
 mod users;
 
@@ -11,4 +12,5 @@ pub fn router() -> Router<AppState> {
         .merge(health::router())
         .merge(auth::router())
         .merge(users::router())
+        .merge(credit::router())
 }

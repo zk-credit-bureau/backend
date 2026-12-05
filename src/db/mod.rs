@@ -1,4 +1,9 @@
+pub mod attestations;
+pub mod credit_reports;
+pub mod notifications;
 pub mod pool;
+pub mod proof_requests;
+pub mod transactions;
 pub mod users;
 
 pub use pool::*;

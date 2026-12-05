@@ -4,6 +4,7 @@ mod db;
 mod error;
 mod models;
 mod routes;
+mod services;
 mod state;
 
 use axum::Router;

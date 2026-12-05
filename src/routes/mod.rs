@@ -1,8 +1,10 @@
 mod admin;
+mod analytics;
 mod auth;
 mod credit;
 mod disputes;
 mod health;
+mod metrics;
 mod pools;
 mod proofs;
 mod users;
@@ -23,4 +25,6 @@ pub fn router() -> Router<AppState> {
         .merge(disputes::router())
         .merge(admin::router())
         .merge(ws::router())
+        .merge(metrics::router())
+        .merge(analytics::router())
 }

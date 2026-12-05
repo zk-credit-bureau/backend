@@ -1,4 +1,5 @@
 pub mod cache;
+pub mod email;
 pub mod ingestion;
 pub mod notification;
 pub mod proof;

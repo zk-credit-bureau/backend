@@ -6,6 +6,7 @@ mod health;
 mod pools;
 mod proofs;
 mod users;
+mod ws;
 
 use axum::Router;
 
@@ -21,4 +22,5 @@ pub fn router() -> Router<AppState> {
         .merge(pools::router())
         .merge(disputes::router())
         .merge(admin::router())
+        .merge(ws::router())
 }

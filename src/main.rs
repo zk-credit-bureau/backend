@@ -1,5 +1,6 @@
 mod config;
 mod error;
+mod models;
 mod routes;
 
 use axum::Router;
